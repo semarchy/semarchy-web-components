@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Semarchy web components</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:wght@600&display=swap">
+<link rel="stylesheet" href="shared/brand.css">
+<style>
+body { background: var(--sem-off) !important; padding: 0 !important; }
+.gallery { max-width: 1344px; margin: 0 auto; padding: 48px 24px 96px; }
+.gallery h1 { margin: 0 0 8px; font-family: var(--sem-serif); font-size: 40px; line-height: 1.1; font-weight: 600; color: var(--sem-navy); }
+.gallery > p { margin: 0 0 40px; max-width: 70ch; color: var(--sem-ink); }
+.item { margin: 0 0 48px; border: 1px solid var(--sem-line); border-radius: 16px; background: var(--sem-white); overflow: hidden; }
+.item-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; padding: 20px 24px; border-bottom: 1px solid var(--sem-line); }
+.item-head h2 { margin: 0; font-size: 20px; color: var(--sem-dark); }
+.item-head p { margin: 4px 0 0; font-size: 14px; color: var(--sem-muted); }
+.item-head a { font-size: 14px; font-weight: 600; color: var(--sem-navy); }
+.item-stage { padding: 32px 24px; }
+.item iframe { display: block; width: 100%; height: 900px; border: 0; }
+</style>
+</head>
+<body>
+<div class="gallery">
+	<h1>Semarchy web components</h1>
+	<p>Interactive components for semarchy.com, embedded in WordPress with an iframe. Each one below is shown exactly as it appears on the site. Embed snippets are in the repository's <code>wordpress-snippets</code> folder.</p>
+
+	<section class="item">
+		<div class="item-head">
+			<div>
+				<h2>Maturity explorer</h2>
+				<p>Five stages from fragmented data to the agentic enterprise. Click a stage to open its panel.</p>
+			</div>
+			<a href="components/maturity-explorer/">Open on its own</a>
+		</div>
+		<div class="item-stage">
+			<iframe class="semarchy-embed" src="components/maturity-explorer/" title="Maturity explorer" loading="lazy"></iframe>
+		</div>
+	</section>
+</div>
+<script>
+/* Same resize helper the WordPress snippets use. */
+(function () {
+	window.addEventListener('message', function (event) {
+		var data = event.data;
+		if (!data || data.source !== 'semarchy-embed' || data.type !== 'height') { return; }
+		Array.prototype.forEach.call(document.querySelectorAll('iframe.semarchy-embed'), function (frame) {
+			if (frame.contentWindow === event.source) { frame.style.height = Math.max(200, Math.min(8000, Math.ceil(data.height))) + 'px'; }
+		});
+	});
+})();
+</script>
+</body>
+</html>

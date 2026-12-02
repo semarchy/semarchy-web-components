@@ -1,0 +1,61 @@
+/* Semarchy brand tokens and page base for embedded components.
+   Every component page loads this first, then its own stylesheet. */
+
+:root {
+	color-scheme: light;
+
+	/* Core colors */
+	--sem-navy: #003B72;
+	--sem-dark: #001D39;
+	--sem-off: #FDFAF3;
+	--sem-white: #FFFFFF;
+	--sem-green: #97D744;
+	--sem-orange: #FEA92F; /* accent only, never for negatives */
+	--sem-blue: #4EADF8;
+
+	/* Tints */
+	--sem-navy-80: #265887;
+	--sem-navy-60: #4C769C;
+	--sem-ink: #263F57;
+	--sem-muted: #4C6174;
+	--sem-line: #E4E1DB;
+	--sem-line-strong: #CAC8C2;
+	--sem-sand: #F4F0E8;
+	--sem-sky: #A7D6FC;
+
+	/* Type */
+	--sem-serif: 'Source Serif 4', Georgia, serif;
+	--sem-sans: Inter, Arial, sans-serif;
+
+	/* Panel surface: white sections get off-white panels, and the reverse */
+	--sem-surface: var(--sem-off);
+}
+
+/* ?bg=offwhite in the iframe URL, for blocks with an OffWhite background */
+html[data-bg="offwhite"] { --sem-surface: var(--sem-white); }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+	height: auto;
+	margin: 0;
+	padding: 0;
+	background: transparent; /* the WordPress section behind the iframe shows through */
+}
+
+body {
+	color: var(--sem-dark);
+	font-family: var(--sem-sans);
+	font-size: 16px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	overflow-x: hidden;
+}
+
+/* Opened directly (not inside an iframe): show it on a plain page with breathing room */
+html:not(.is-embedded) body { background: var(--sem-white); padding: 48px 24px; }
+html:not(.is-embedded)[data-bg="offwhite"] body { background: var(--sem-off); }
+
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,9 @@
+/* Starter styles. Brand tokens (colors, fonts) come from ../../shared/brand.css. Rename this file with the component. */
+.sem-component { max-width: 1296px; margin: 0 auto; padding: 4px 4px 12px; text-align: left; }
+.sem-component__title { margin: 0 0 16px; font-family: var(--sem-serif); font-size: clamp(32px, 3.2vw, 40px); line-height: 1.1; font-weight: 600; color: var(--sem-navy); }
+.sem-component__body { margin: 0; max-width: 70ch; font-size: 17px; line-height: 1.6; color: var(--sem-ink); }
+.sem-component__body a { color: var(--sem-navy); font-weight: 600; }
+
+@media (max-width: 700px) {
+	.sem-component__title { font-size: 28px; }
+}
