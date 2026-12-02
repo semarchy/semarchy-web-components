@@ -59,4 +59,15 @@
 	};
 
 	reportHeight();
+
+	/* WordPress can delay the page's scripts until the visitor scrolls or moves the mouse,
+	   or for 5 seconds. Heights sent before then are lost and the frame keeps its default
+	   1150px, so repeat the height every second for the first 20 seconds. */
+	var repeats = 0;
+	var repeater = window.setInterval(function () {
+		lastHeight = 0;
+		reportHeight();
+		repeats += 1;
+		if (repeats >= 20) { window.clearInterval(repeater); }
+	}, 1000);
 })();
